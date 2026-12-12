@@ -19,6 +19,7 @@ const bookSchema = new mongoose.Schema({
     },
     author: {
         type:String,
+        min:1
     },
     price: {
         type:Number,
@@ -35,6 +36,13 @@ const bookSchema = new mongoose.Schema({
 });
 
 const Book = mongoose.model("Book", bookSchema);
+Book.findByIdAndUpdate("6b1acb0526703a0b469fc6e1", {price: -100}, {runValidators: true})
+.then(res => {
+    console.log(res);
+})
+.catch((err) => {
+    console.log(err);
+});
 
 let book1 = new Book({
     title: "Three States",
